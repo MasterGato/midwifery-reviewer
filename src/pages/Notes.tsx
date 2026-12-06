@@ -122,8 +122,8 @@ export default function NotesPage() {
           )}
         </div>
         {!query && (
-          <Tabs value={topic} onValueChange={setTopic}>
-            <TabsList className="h-11">
+          <Tabs value={topic} onValueChange={setTopic} className="max-w-full">
+            <TabsList className="h-11 max-w-full justify-start overflow-x-auto">
               {TOPICS.map((t) => <TabsTrigger key={t.id} value={t.id} className="px-3">{t.short}</TabsTrigger>)}
             </TabsList>
           </Tabs>
