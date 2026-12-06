@@ -44,7 +44,9 @@ function ThemeButton() {
 
 export default function App() {
   const { pathname } = useLocation()
-  useEffect(() => window.scrollTo({ top: 0 }), [pathname])
+  useEffect(() => {
+    window.scrollTo({ top: 0 })
+  }, [pathname])
 
   return (
     <div className="min-h-dvh md:grid md:grid-cols-[248px_1fr]">
