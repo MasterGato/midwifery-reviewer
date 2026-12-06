@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react"
-import { ArrowLeft, ArrowRight, CheckCircle2, Clock, Flag, ListChecks, Play, RotateCcw, XCircle } from "lucide-react"
+import { ArrowLeft, ArrowRight, CheckCircle2, Clock, Flag, ListChecks, Play, RotateCcw, Target, XCircle } from "lucide-react"
 import { PageHeader } from "@/components/page-header"
 import { TopicSelect, type TopicFilter } from "@/components/topic-select"
 import { Badge } from "@/components/ui/badge"
@@ -14,6 +14,8 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { QUESTIONS, type Question } from "@/data/questions"
 import { TOPICS } from "@/data/notes"
 import { useExamHistory } from "@/hooks/use-progress"
+import { addResults, useQuestionStats, weakQuestions, weakTags } from "@/hooks/use-stats"
+import { tagOf } from "@/data/question-tags"
 import { cn, shuffle } from "@/lib/utils"
 
 type Item = Question & { order: number[] }
@@ -42,6 +44,13 @@ export default function ExamPage() {
   const [review, setReview] = useState<"all" | "wrong" | "flagged">("all")
   const [history, setHistory] = useExamHistory()
   const submitted = useRef(false)
+  const [qstats, setQstats] = useQuestionStats()
+  const weak = useMemo(() => weakTags(qstats), [qstats])
+  const weakSet = useMemo(() => weakQuestions(qstats), [qstats])
+
+  useEffect(() => {
+    if (window.location.hash === "#weak") setTimeout(() => document.getElementById("weak")?.scrollIntoView({ behavior: "smooth" }), 80)
+  }, [])
 
   const pool = useMemo(() => QUESTIONS.filter((q) => topic === "all" || q.topic === topic), [topic])
 
@@ -61,6 +70,7 @@ export default function ExamPage() {
     setConfirm(false)
     const score = items.filter((q) => answers[q.id] === q.answer).length
     setHistory((h) => [...h.slice(-19), { at: Date.now(), topic, score, total: items.length, seconds: elapsed }])
+    setQstats((s) => addResults(s, items.map((q) => ({ id: q.id, correct: answers[q.id] === q.answer }))))
     setPhase("results")
     window.scrollTo({ top: 0 })
   }
@@ -155,6 +165,36 @@ export default function ExamPage() {
             </CardContent>
           </Card>
 
+          <div className="space-y-6">
+          <Card id="weak" className="scroll-mt-24">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2"><Target className="size-5 text-rose" /> Your weak spots</CardTitle>
+              <CardDescription>Subtopics you get wrong most, from all your mock exams.</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              {weak.length === 0 ? (
+                <p className="py-2 text-sm text-muted-foreground">Finish a mock exam and your weakest subtopics will show up here.</p>
+              ) : (
+                <>
+                  <ul className="space-y-2.5">
+                    {weak.slice(0, 5).map((w) => (
+                      <li key={w.tag} className="space-y-1">
+                        <div className="flex justify-between gap-2 text-sm">
+                          <span className="font-medium">{w.tag}</span>
+                          <span className={cn("font-bold tabular-nums", w.pct >= 75 ? "text-success" : "text-rose")}>{w.pct}%</span>
+                        </div>
+                        <Progress value={w.pct} className="h-1.5" />
+                      </li>
+                    ))}
+                  </ul>
+                  <Button className="w-full" disabled={weakSet.length === 0} onClick={() => start(weakSet)}>
+                    <Target /> {weakSet.length ? `Practice weak spots (${weakSet.length} questions)` : "No weak spots right now"}
+                  </Button>
+                </>
+              )}
+            </CardContent>
+          </Card>
+
           <Card>
             <CardHeader>
               <CardTitle>Recent attempts</CardTitle>
@@ -182,6 +222,7 @@ export default function ExamPage() {
               )}
             </CardContent>
           </Card>
+          </div>
         </div>
       </div>
     )
@@ -299,7 +340,7 @@ export default function ExamPage() {
         <Card className="gap-5">
           <CardHeader className="flex flex-row items-start justify-between gap-4">
             <div className="space-y-2">
-              <Badge variant="secondary">{TOPICS.find((t) => t.id === q.topic)?.short}</Badge>
+              <div className="flex flex-wrap gap-1.5"><Badge variant="secondary">{TOPICS.find((t) => t.id === q.topic)?.short}</Badge><Badge variant="outline">{tagOf(q.id)}</Badge></div>
               <CardTitle className="text-xl leading-snug sm:text-2xl">{q.q}</CardTitle>
             </div>
             <Button variant={flags[q.id] ? "default" : "outline"} size="sm" onClick={() => setFlags((f) => ({ ...f, [q.id]: !f[q.id] }))} className={cn(flags[q.id] && "bg-amber-500 text-white hover:bg-amber-500/90")}>
