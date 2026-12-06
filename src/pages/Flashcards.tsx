@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react"
-import { ArrowLeft, ArrowRight, Check, Keyboard, RotateCcw, Shuffle, Undo2 } from "lucide-react"
+import { ArrowLeft, ArrowRight, Check, Keyboard, PenLine, RotateCcw, Shuffle, Undo2 } from "lucide-react"
+import { Link } from "react-router-dom"
 import { PageHeader } from "@/components/page-header"
 import { TopicSelect } from "@/components/topic-select"
 import { Button } from "@/components/ui/button"
@@ -107,7 +108,7 @@ export default function FlashcardsPage() {
 
   return (
     <div>
-      <PageHeader eyebrow="Flashcards" title="Flip, recall, repeat">
+      <PageHeader eyebrow="Flashcards" title="Flip, recall, repeat" actions={<Button asChild variant="outline"><Link to="/drill"><PenLine /> Type-the-answer drill</Link></Button>}>
         Choose whether you see the term or the definition first. Mark each card, and your progress is saved on this device.
       </PageHeader>
 
