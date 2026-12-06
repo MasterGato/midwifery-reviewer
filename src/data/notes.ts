@@ -1,9 +1,12 @@
-export type TopicId = "intro" | "proto" | "myco"
+import { LAB_NOTES } from "./lab"
+
+export type TopicId = "intro" | "proto" | "myco" | "lab"
 
 export const TOPICS: { id: TopicId; title: string; short: string; source: string }[] = [
   { id: "intro", title: "Introduction to Medical Parasitology", short: "Intro to Parasitology", source: "Medical Parasitology handout" },
   { id: "proto", title: "Protozoology in Midwifery", short: "Protozoology", source: "Protozoology in Midwifery slides" },
   { id: "myco", title: "Mycology & Virology", short: "Mycology & Virology", source: "Infographic" },
+  { id: "lab", title: "Lab Manual: Finals (Ex. 9–12)", short: "Lab Manual", source: "MICRO 101 Lab Manual, Exercises 9–12" },
 ]
 
 export type NoteSection = {
@@ -17,7 +20,7 @@ export type NoteSection = {
   tip?: string
 }
 
-export const NOTES: NoteSection[] = [
+const BASE_NOTES: NoteSection[] = [
   {
     id: "relationships", topic: "intro", title: "Biological relationships (symbiosis)",
     text: "Parasitology is the area of biology concerned with the dependence of one living organism on another. Symbiosis is the living together of two different species of organisms.",
@@ -212,6 +215,8 @@ export const NOTES: NoteSection[] = [
     ] },
   },
 ]
+
+export const NOTES: NoteSection[] = [...BASE_NOTES, ...LAB_NOTES]
 
 export type Organism = {
   id: string
