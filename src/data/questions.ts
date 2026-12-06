@@ -1,8 +1,9 @@
 import type { TopicId } from "./notes"
+import { LAB_QUESTIONS } from "./lab"
 
 export type Question = { id: string; topic: TopicId; q: string; options: string[]; answer: number; why: string }
 
-export const QUESTIONS: Question[] = [
+const BASE_QUESTIONS: Question[] = [
  {
   "id": "q1",
   "topic": "intro",
@@ -914,3 +915,5 @@ export const QUESTIONS: Question[] = [
   "why": "Vaccine + HBIG."
  }
 ]
+
+export const QUESTIONS: Question[] = [...BASE_QUESTIONS, ...LAB_QUESTIONS]
