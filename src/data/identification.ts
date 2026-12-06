@@ -1,4 +1,5 @@
 import type { TopicId } from "./notes"
+import { LAB_ID_RAW } from "./lab"
 
 /** Type-the-answer identification items. The first answer is the one shown as correct. */
 export type IdItem = { id: string; topic: TopicId; prompt: string; answers: string[] }
@@ -87,7 +88,7 @@ const RAW: Omit<IdItem, "id">[] = [
   I("myco", "Virus that causes congenital rubella syndrome.", "Rubella", "Rubella virus"),
 ]
 
-export const ID_ITEMS: IdItem[] = RAW.map((r, i) => ({ ...r, id: `id${i + 1}` }))
+export const ID_ITEMS: IdItem[] = [...RAW, ...LAB_ID_RAW].map((r, i) => ({ ...r, id: `id${i + 1}` }))
 
 /* ---------- answer checking ---------- */
 
