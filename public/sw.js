@@ -2,13 +2,13 @@
  * - Pages: network first, fall back to the cached app shell when offline.
  * - Built JS/CSS, pictures, fonts: cache first (file names change on every build).
  */
-const VERSION = "v2"
+const VERSION = "v3"
 const SHELL = `shell-${VERSION}`
 const ASSETS = `assets-${VERSION}`
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(SHELL).then((c) => c.addAll(["/", "/favicon.svg", "/manifest.webmanifest"])).then(() => self.skipWaiting())
+    caches.open(SHELL).then((c) => c.addAll(["/", "/favicon.svg", "/manifest.webmanifest", "/apple-touch-icon.png", "/icon-192.png", "/icon-512.png"])).then(() => self.skipWaiting())
   )
 })
 
