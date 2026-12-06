@@ -10,6 +10,7 @@ const FlashcardsPage = lazy(() => import("@/pages/Flashcards"))
 const ExamPage = lazy(() => import("@/pages/Exam"))
 const IdentifyPage = lazy(() => import("@/pages/Identify"))
 const DrillPage = lazy(() => import("@/pages/Drill"))
+const LifeCyclePage = lazy(() => import("@/pages/LifeCycle"))
 
 const NAV = [
   { to: "/", label: "Home", icon: House, end: true },
@@ -97,6 +98,7 @@ export default function App() {
           <Route path="/exam" element={<ExamPage />} />
           <Route path="/identify" element={<IdentifyPage />} />
           <Route path="/drill" element={<DrillPage />} />
+          <Route path="/life-cycles" element={<LifeCyclePage />} />
           <Route path="*" element={<HomePage />} />
         </Routes>
         </Suspense>
