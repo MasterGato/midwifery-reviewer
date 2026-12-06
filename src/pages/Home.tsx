@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom"
-import { ArrowRight, BookOpen, ClipboardCheck, GalleryVerticalEnd, Microscope, PenLine, Target, Trophy } from "lucide-react"
+import { ArrowRight, BookOpen, ClipboardCheck, GalleryVerticalEnd, Microscope, PenLine, RefreshCw, Target, Trophy } from "lucide-react"
 import { ID_ITEMS } from "@/data/identification"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
@@ -18,6 +18,7 @@ const MODES = [
   { to: "/identify", icon: Microscope, title: "Identify & label", desc: "Name the organism and label its parts on the picture." },
   { to: "/drill", icon: PenLine, title: "Type-the-answer drill", desc: `${ID_ITEMS.length} identification items. Spell the term from its description.` },
   { to: "/exam#weak", icon: Target, title: "Weak-spot practice", desc: "A quiz built from the subtopics and questions you miss most." },
+  { to: "/life-cycles", icon: RefreshCw, title: "Life-cycle sequencing", desc: "Put the stages of 20 parasite life cycles in order (Lab Ex. 11–12)." },
 ]
 
 export default function HomePage() {
@@ -114,7 +115,7 @@ export default function HomePage() {
       {/* Coverage */}
       <section className="space-y-4">
         <h2 className="text-xl font-bold">What's covered</h2>
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {TOPICS.map((t) => (
             <Card key={t.id} className="gap-2">
               <CardHeader>
