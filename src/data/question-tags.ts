@@ -1,5 +1,8 @@
 /** Subtopic for each mock-exam question, used for weak-spot tracking. */
+import { LAB_QUESTION_TAGS } from "./lab"
+
 export const QUESTION_TAGS: Record<string, string> = {
+  ...LAB_QUESTION_TAGS,
   q1: "Relationships",
   q2: "Relationships",
   q3: "Relationships",
