@@ -1,8 +1,9 @@
 import type { TopicId } from "./notes"
+import { LAB_FLASHCARDS } from "./lab"
 
 export type Flashcard = { id: string; topic: TopicId; term: string; def: string; image?: string }
 
-export const FLASHCARDS: Flashcard[] = [
+const BASE_FLASHCARDS: Flashcard[] = [
  {
   "id": "c1",
   "topic": "intro",
@@ -610,3 +611,5 @@ export const FLASHCARDS: Flashcard[] = [
   "def": "Aedes mosquito"
  }
 ]
+
+export const FLASHCARDS: Flashcard[] = [...BASE_FLASHCARDS, ...LAB_FLASHCARDS]
