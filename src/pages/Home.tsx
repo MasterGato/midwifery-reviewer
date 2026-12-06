@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom"
-import { ArrowRight, BookOpen, ClipboardCheck, GalleryVerticalEnd, Microscope, Target, Trophy } from "lucide-react"
+import { ArrowRight, BookOpen, ClipboardCheck, GalleryVerticalEnd, Microscope, PenLine, Target, Trophy } from "lucide-react"
+import { ID_ITEMS } from "@/data/identification"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Progress } from "@/components/ui/progress"
@@ -15,6 +16,8 @@ const MODES = [
   { to: "/flashcards", icon: GalleryVerticalEnd, title: "Flashcards", desc: `${FLASHCARDS.length + SPECIMENS.length} cards. Term-first or definition-first.` },
   { to: "/exam", icon: ClipboardCheck, title: "Mock exam", desc: `${QUESTIONS.length} exam-style questions with explanations.` },
   { to: "/identify", icon: Microscope, title: "Identify & label", desc: "Name the organism and label its parts on the picture." },
+  { to: "/drill", icon: PenLine, title: "Type-the-answer drill", desc: `${ID_ITEMS.length} identification items. Spell the term from its description.` },
+  { to: "/exam#weak", icon: Target, title: "Weak-spot practice", desc: "A quiz built from the subtopics and questions you miss most." },
 ]
 
 export default function HomePage() {
