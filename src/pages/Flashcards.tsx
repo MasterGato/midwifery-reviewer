@@ -189,10 +189,10 @@ export default function FlashcardsPage() {
 
           <div className="mx-auto mt-6 grid max-w-2xl grid-cols-[auto_1fr_1fr_auto] gap-2">
             <Button variant="outline" size="lg" onClick={() => go(-1)} disabled={i === 0} aria-label="Previous card"><ArrowLeft /></Button>
-            <Button size="lg" variant="outline" className="border-rose/40 text-rose hover:bg-rose/10 hover:text-rose" onClick={() => mark("learning")}>
+            <Button size="lg" variant="outline" className="border-rose/40 px-2 text-sm text-rose hover:bg-rose/10 hover:text-rose sm:text-base" onClick={() => mark("learning")}>
               Still learning
             </Button>
-            <Button size="lg" className="bg-success text-white hover:bg-success/90" onClick={() => mark("know")}>
+            <Button size="lg" className="bg-success px-2 text-sm text-white hover:bg-success/90 has-[>svg]:px-2 sm:text-base" onClick={() => mark("know")}>
               <Check /> I know it
             </Button>
             <Button variant="outline" size="lg" onClick={() => go(1)} aria-label="Next card"><ArrowRight /></Button>
