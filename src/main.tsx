@@ -40,6 +40,7 @@ if ("serviceWorker" in navigator && import.meta.env.PROD) {
         import("@/pages/Flashcards"),
         import("@/pages/Exam"),
         import("@/pages/Identify"),
+        import("@/pages/Drill"),
         ...SPECIMENS.map((s) => fetch(img(s.key))),
       ])
     } catch {
