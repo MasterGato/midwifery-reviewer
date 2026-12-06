@@ -2,7 +2,7 @@
  * - Pages: network first, fall back to the cached app shell when offline.
  * - Built JS/CSS, pictures, fonts: cache first (file names change on every build).
  */
-const VERSION = "v1"
+const VERSION = "v2"
 const SHELL = `shell-${VERSION}`
 const ASSETS = `assets-${VERSION}`
 
@@ -34,7 +34,7 @@ self.addEventListener("fetch", (event) => {
           caches.open(SHELL).then((c) => c.put("/", copy))
           return res
         })
-        .catch(() => caches.match("/"))
+        .catch(() => caches.match("/", { ignoreVary: true }))
     )
     return
   }
@@ -45,7 +45,7 @@ self.addEventListener("fetch", (event) => {
 
   // Everything else: cache first, then network (and remember it).
   event.respondWith(
-    caches.match(req).then(
+    caches.match(req, { ignoreVary: true, ignoreSearch: false }).then(
       (hit) =>
         hit ||
         fetch(req).then((res) => {
